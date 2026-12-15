@@ -15,6 +15,7 @@
   nav a:hover { text-decoration: underline; }
   h2 { margin-top: 40px; padding-top: 8px; border-top: 1px solid #eee; font-size: 22px; }
   h3 { margin-top: 24px; font-size: 17px; }
+  h4 { margin: 18px 0 6px; font-size: 15px; }
   code { background: #f2f2f2; padding: 1px 5px; border-radius: 3px; font-family: Consolas, monospace; font-size: 0.92em; }
   table { border-collapse: collapse; margin: 12px 0; width: 100%; font-size: 15px; }
   th, td { border: 1px solid #ddd; padding: 6px 10px; text-align: left; vertical-align: top; }
@@ -102,6 +103,13 @@ chance of an overlap being counted twice.</p>
 corner turns the contact between walls, beams and slabs into slanted or triangular pieces. The areas
 are still measured from the actual geometry, but formulas gain triangle terms or become a single
 number, which makes them harder to check by hand.</p>
+
+<h3>Check small deviations at joints</h3>
+<p>Very small deviations in the model, such as an element turned a fraction of a degree from its
+neighbour or a gap of a few millimetres at a joint, can leave thin pieces of formwork behind. After
+calculating, filter the schedule on Formula Check (see <a href="#reading-the-schedule">Reading the
+schedule</a>), and look closely at joints next to slanted elements for very thin formwork elements.
+See also <a href="#known-limits">Known limits</a>.</p>
 
 <h3>Model the soil if faces against earth should be deducted</h3>
 <p>Faces in contact with a toposolid or topography (for example the bottom of a foundation, a ground
@@ -332,6 +340,24 @@ things:</p>
       that need a look, filter the schedule on Formula Check <i>does not equal</i> <code>-</code>.</li>
 </ul>
 
+<h4>When Formula Check is not <code>-</code></h4>
+<p>A number means the formula and the measured area disagree for that face. The most common cause is
+an element that touches the face at a very small angle, for example a beam slanted by a degree or
+two against a column or another beam. Look at that joint in the model:</p>
+<ul>
+  <li>If the neighbouring element covers the face, the face needs no form. The formula is right
+      (it deducts the whole face), and the Area column holds a thin leftover sliver. Use the
+      formula's result for that row.</li>
+  <li>If the face is really exposed, use the Area column and check the joint in the model.</li>
+</ul>
+<p>See <a href="#small-angle">Elements that meet at a very small angle</a> in Known limits.</p>
+
+<h4>What Formula Check cannot tell you</h4>
+<p>Formula Check confirms that the formula and the measured area agree. It cannot tell whether both
+are wrong in the same way: a face that should have been deducted but was not still shows
+<code>-</code> (see <a href="#small-overlaps">Small overlaps</a>). For quantities that matter,
+check a part of the model by an independent method, such as lengths measured on the drawings.</p>
+
 <h3>The Area column is the quantity</h3>
 <p>Use the Area column for quantities. The formula is there to help you read and check each face:
 Formula Check confirms that the formula adds up to the measured area, but it cannot confirm that
@@ -534,7 +560,7 @@ edge shorter than its minimum curve length. The affected face is skipped and rep
 a column side or a slab soffit. Unjoin the elements, or remove the overlap, and run again. The
 add-in never changes your model to work around it.</p>
 
-<h3>Small overlaps between elements (0.45 cm or less)</h3>
+<h3 id="small-overlaps">Small overlaps between elements (0.45 cm or less)</h3>
 <p>Where an element overlaps a face by a narrow strip 0.45 cm (4.5 mm, about 0.18 in) wide or less,
 the add-in treats it as a modelling tolerance: that strip is not deducted, and the formwork is not
 cut there. Overlaps like this usually come from small deviations in the model rather than from
@@ -542,6 +568,29 @@ design dimensions. Any overlap wider than 0.45 cm is always deducted. The rule i
 element type, on flat and curved faces. No message is shown for this. The strip stays in the
 formwork, so the face is slightly larger than it should be (a strip 0.45 cm wide along a 450 cm
 edge adds about 0.02 m²).</p>
+<p><b>Known issue in version 1.0.0:</b> the rule also applies when the strip is all that is left of a
+face. If other elements have already covered the rest of the face, and the last strip (0.45 cm wide
+or less) is covered by another element, that strip is still not deducted. A thin formwork element is
+left where no form is needed, and Formula Check shows <code>-</code>, so the schedule does not flag
+it. In practice this is rare and very small (about 0.002 m² per piece in a real project), and it
+usually appears next to slanted elements. A fix is planned for a future update.</p>
+
+<h3 id="small-angle">Elements that meet at a very small angle</h3>
+<p><b>Known issue in version 1.0.0.</b> When an element touches a face at a very small angle (less
+than about 6°), for example a beam slanted by a degree or two against a column or another beam, the
+add-in treats the two faces as touching flat and deducts the whole face in the formula. The cut in
+the geometry is exact, so near the end where the slanted face pulls away it may not cut through the
+whole formwork thickness, and a thin wedge is left. The Area column then includes that wedge while
+the formula shows the full deduction, and Formula Check shows a number.</p>
+<ul>
+  <li>What you will see: a face whose formula comes to 0 (for example <code>100 * 70 - (100 * 70)</code>)
+      but whose Area is not 0, with a negative number in Formula Check.</li>
+  <li>How to read it: if the neighbouring element covers the face, no form is needed there; use the
+      formula's result (0) for that row.</li>
+  <li>Size: the smaller the angle, the longer the wedge (about 12 cm at 2.4°). In a real project it
+      added 0.17 m² out of about 944 m².</li>
+</ul>
+<p>A fix is planned for a future update.</p>
 
 <h3>Deductions that Revit cannot compute</h3>
 <p>To deduct a neighbouring element, the add-in asks Revit's geometry engine for the overlap between
@@ -584,7 +633,10 @@ face can be described with rectangles. It shows a single number instead when:</p
       edge;</li>
   <li>a face has slanted edges, for example a parallelogram or a corner cut at an angle;</li>
   <li>the face has irregular geometry, such as corbels and the side faces of stairs;</li>
-  <li>a beam soffit above mitred wall corners becomes a trapezoid.</li>
+  <li>a beam soffit above mitred wall corners becomes a trapezoid;</li>
+  <li>in version 1.0.0, a beam or column face that joined elements cut into a shape with more than
+      one notch, such as a T shape (a future update will write these as the outline minus the
+      notches, as floors and foundations already do).</li>
 </ul>
 <p>The number is the exact area measured from the geometry; only the expression is missing.
 Formula Check works as usual.</p>
