@@ -12,6 +12,7 @@ Live site: https://cyfbim.github.io/
   [Product page](https://cyfbim.github.io/autojoinpro/) · [Help](https://cyfbim.github.io/autojoinpro/help.html)
 
 Privacy Policy: https://cyfbim.github.io/privacy.html
+
 Support: cyfang.studio@gmail.com
 
 ## Notes
