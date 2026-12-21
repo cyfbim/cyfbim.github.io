@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="252 185 520 520">
+  <title>CY FANG BIM STUDIO</title>
+  <defs>
+    <!-- right half of ring: cut around the F's top bar, and stop short of the F stem at the bottom -->
+    <clipPath id="ringRightClip">
+      <path d="M500,0 H1024 V1024 H500 V720 H589 V445 H500 V398 H699 L740,323 H500 Z"/>
+    </clipPath>
+    <!-- letter C: open on the right, terminals stop at x=518 -->
+    <clipPath id="cClip">
+      <path d="M0,0 H518 V381 L498,398.4 V491.6 L518,509 V1024 H0Z"/>
+    </clipPath>
+  </defs>
+  <!-- ring, left half -->
+  <path fill="#0b3a5c" d="M512,211 A234,234 0 0 0 512,679 V629 A184,184 0 0 1 512,261 Z"/>
+  <!-- ring, right half -->
+  <path fill="#1798a6" clip-path="url(#ringRightClip)" d="M512,211 A234,234 0 0 1 512,679 V629 A184,184 0 0 0 512,261 Z"/>
+  <!-- letter C -->
+  <path fill="#0b3a5c" clip-path="url(#cClip)" fill-rule="evenodd" d="M342,445 a109,109 0 1 0 218,0 a109,109 0 1 0 -218,0 Z M387,445 a64,64 0 1 0 128,0 a64,64 0 1 0 -128,0 Z"/>
+  <!-- letter F -->
+  <polygon fill="#1f78c8" points="526,678 526,398 565,338 715,338 690,383 574,383 574,437 667,437 640,481 574,481 574,678"/>
+  
+</svg>

@@ -4,57 +4,56 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Auto Join Pro — Help</title>
-<style>
-  :root { --ink:#1a1d21; --muted:#5f6670; --line:#e2e5e9; --accent:#0f766e; }
-  * { box-sizing:border-box; }
-  body { margin:0; background:#fbfcfd; color:var(--ink);
-         font:16px/1.7 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif; }
-  .wrap { max-width:800px; margin:0 auto; padding:48px 20px 80px; }
-  header { border-bottom:1px solid var(--line); padding-bottom:20px; margin-bottom:32px; }
-  .brand { font-size:14px; letter-spacing:.08em; text-transform:uppercase;
-           color:var(--accent); font-weight:600; text-decoration:none; }
-  h1 { font-size:31px; margin:10px 0 4px; letter-spacing:-.015em; }
-  .ver { color:var(--muted); font-size:14px; margin:0; }
-  h2 { font-size:20px; margin:40px 0 12px; padding-bottom:8px; border-bottom:1px solid var(--line); }
-  h3 { font-size:16px; margin:24px 0 6px; }
-  p, li, td { color:#2c3138; }
-  ul, ol { padding-left:22px; }
-  li { margin:5px 0; }
-  a { color:var(--accent); }
-  code { background:#eef1f3; padding:1px 6px; border-radius:4px; font-size:14px; }
-  .box { background:#fff; border:1px solid var(--line); border-left:3px solid #c2410c;
-         border-radius:6px; padding:16px 20px; margin:18px 0; }
-  .box h3 { margin-top:0; color:#9a3412; }
-  .tablewrap { overflow-x:auto; }
-  table { border-collapse:collapse; width:100%; font-size:15px; margin:14px 0; min-width:520px; }
-  th, td { text-align:left; padding:9px 12px; border-bottom:1px solid var(--line); vertical-align:top; }
-  th { background:#f2f4f6; font-size:13px; text-transform:uppercase; letter-spacing:.04em; color:var(--muted); }
-  footer { border-top:1px solid var(--line); margin-top:56px; padding-top:20px;
-           color:var(--muted); font-size:14px; }
-  @media (max-width:520px) { .wrap { padding:32px 16px 60px; } h1 { font-size:26px; } }
-</style>
+<link rel="icon" href="../assets/img/logo-mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css">
 </head>
 <body>
-<div class="wrap">
-
-<header>
-  <a class="brand" href="/">CYF BIM Studio</a>
-  <h1>Auto Join Pro — Help</h1>
-  <p class="ver">Version 1.0.0 · Autodesk® Revit® 2025, 2026, 2027</p>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+<div class="container">
+<a class="brand" href="../index.html"><img src="../assets/img/logo-mark.svg" alt=""><span>CYF BIM Studio</span></a>
+<nav class="site-nav" aria-label="Main"><a href="../index.html#tools">Tools</a><a href="../formworkmaster/index.html">Formwork Master</a><a href="../autojoinpro/index.html" aria-current="page">Auto Join Pro</a><a href="#contact">Contact</a></nav>
+</div>
 </header>
-
+<main id="main">
+<section class="band doc-head">
+<div class="container"><img width="120" height="120" src="../assets/img/aj-icon.png" alt=""><div><p class="muted small" style="margin:0 0 2px"><a href="../autojoinpro/index.html">Auto Join Pro</a></p><h1>Auto Join Pro — Help</h1>
+<p class="muted small">Version 1.0.0 · Autodesk® Revit® 2025, 2026 and 2027</p></div></div>
+</section>
+<div class="container doc">
+<aside class="toc"><p class="label">On this page</p>
+<nav aria-label="On this page">
+  <a href="#installation">Installation</a>
+  <a href="#the-dialog">The dialog</a>
+  <a href="#concrete-not-steel">Concrete, not steel</a>
+  <a href="#what-the-tool-does-not-touch">What the tool does not touch</a>
+  <a href="#before-a-large-batch">Before a large batch</a>
+  <a href="#recommended-practice">Recommended practice</a>
+  <a href="#the-status-line">The status line</a>
+  <a href="#if-an-operation-is-skipped">If an operation is skipped</a>
+  <a href="#undo">Undo</a>
+  <a href="#limitations">Limitations</a>
+  <a href="#uninstalling">Uninstalling</a>
+  <a href="#support">Support</a>
+  <a href="#version-history">Version history</a>
+</nav></aside>
+<article class="doc-body">
 <p>Auto Join Pro joins geometry and reports clashes across a whole model, a whole view, or a manual selection, with the join priority under your control.</p>
 
-<h2>Installation</h2>
+<h2 id="installation">Installation</h2>
 <ol>
   <li>Close all running instances of Revit.</li>
   <li>Run the installer downloaded from the Autodesk App Store.</li>
   <li>Start Revit. On the <strong>Add-Ins</strong> tab, an <strong>Auto Join Pro</strong> panel appears with one button: <strong>Join &amp; Clash</strong>.</li>
 </ol>
 <p>The app is installed to <code>%AppData%\Autodesk\ApplicationPlugins\Auto Join Pro.bundle</code>.</p>
+<figure><img width="1600" height="858" class="shot" src="../assets/img/aj-05-addins-tab.jpg" alt="The Add-Ins tab in Revit, with the Join &amp; Clash button in the Auto Join Pro panel" loading="lazy"></figure>
 
-<h2>The dialog</h2>
+
+<h2 id="the-dialog">The dialog</h2>
 <p>The <strong>Join &amp; Clash</strong> button opens the window in Join mode; switch to Clash Check in the window. The window is modeless, so you can keep it open while you work in the model. If it is already open, pressing the button again brings it to the front and keeps your current settings.</p>
+<figure><img width="840" height="608" class="shot" src="../assets/img/aj-01-modes.jpg" alt="The Auto Join Pro window in Join mode and in Clash Check mode" loading="lazy"></figure>
+
 
 <h3>Execution Scope</h3>
 <ul>
@@ -94,13 +93,13 @@
 <p>Columns run full height and cut the beams that frame into them; beams cut the slabs they support; slabs cut the walls beneath. If your office's take-off convention differs, reorder the list to match it — and keep the same order for every run on a project, so the quantities stay comparable.</p>
 <p>Two elements of the same category are joined when they overlap, but no cut order is applied to them, because neither one outranks the other.</p>
 
-<h2>Concrete, not steel</h2>
+<h2 id="concrete-not-steel">Concrete, not steel</h2>
 <p>Steel members are skipped in Join mode, even when they belong to a category you selected.</p>
 <p>The reason is simply that joining them does nothing. Revit will record the join, but no geometry is cut — we measured the solid volumes before and after, and they are identical. Revit's own Join Geometry command will not even let you select a steel member. Steel connections in Revit are handled through the Steel tab, with plates, bolts and welds, not by joining geometry.</p>
 <p>So rather than spend the time creating joins that have no effect, Auto Join Pro leaves them alone. Anything whose structural material is not steel is treated normally, including elements whose material has not been set.</p>
 <p>Clash Check is not affected: a steel beam running through a concrete slab is still reported.</p>
 
-<h2>What the tool does not touch</h2>
+<h2 id="what-the-tool-does-not-touch">What the tool does not touch</h2>
 
 <h3>Joins that already exist</h3>
 <p>Auto Join Pro adds joins. It does not remove one, and it does not change the cut direction of a join that is already there.</p>
@@ -111,11 +110,11 @@
 <p>The tool joins pairs whose solids genuinely overlap, because overlapping volume is what a schedule counts twice. Two elements that share a face, with no overlapping volume, have nothing to resolve, so they are left alone and a result of <code>No changes</code> can be perfectly correct.</p>
 <p>If you want those elements joined so that the line between them disappears in a drawing, use Revit's own Join Geometry command for that.</p>
 
-<h2>Before a large batch</h2>
+<h2 id="before-a-large-batch">Before a large batch</h2>
 <p>When a run would carry out a large number of operations, the tool stops and shows you the exact count before it changes anything, so you can save your model, run a smaller scope, or go ahead.</p>
 <p>At that moment nothing has been modified yet — the scan is read-only — so cancelling costs you nothing. Once you continue, Revit will not respond until the run finishes, which on a large model can take a while.</p>
 
-<h2>Recommended practice</h2>
+<h2 id="recommended-practice">Recommended practice</h2>
 <ul>
   <li><strong>Save before you run.</strong> The operation is undoable, but a saved file is a better safety net than the undo stack.</li>
   <li><strong>Work in batches.</strong> Active View scope on a single storey is easier to review than Project scope on a whole building, and far easier to undo if the result is not what you expected.</li>
@@ -128,16 +127,23 @@
   <p>This is expected behaviour, not a defect. Run the tool on a copy of the model first, note your schedule quantities before and after, and confirm the change is in the direction you expect. Auto Join Pro automates a repetitive operation consistently; it does not verify that the outcome is correct for your project.</p>
 </div>
 
-<h2>The status line</h2>
+<h2 id="the-status-line">The status line</h2>
 <p>When a run finishes, the status line lists only the things that actually happened, separated by <code>·</code>, with the elapsed time last. For example:</p>
 <p><code>74 joined · 16 reordered · 0.66s</code></p>
 <p>Its colour tells you whether you need to do anything: <strong>green</strong> means the run completed with nothing outstanding, <strong>red</strong> means something needs your attention, and <strong>orange</strong> means the tool is busy or the run was cancelled.</p>
+
+<div class="pair">
+<figure><img width="380" height="520" src="../assets/img/aj-02-before-window.png" alt="Before a run: the status reads Ready" loading="lazy"><figcaption>Before a run</figcaption></figure>
+<figure><img width="380" height="520" src="../assets/img/aj-03-after-window.png" alt="After a run: 74 joined · 16 reordered · 0.66s" loading="lazy"><figcaption>After a run</figcaption></figure>
+</div>
 
 <h3>What "reordered" means</h3>
 <p>This is the part worth reading once.</p>
 <p>When Revit joins two elements it decides for itself which one cuts the other. For some pairs it has a fixed rule — a floor cuts a column, for instance, whichever way round you ask — and for others it simply follows the order the request was made in.</p>
 <p><strong>reordered</strong> counts the joins where Revit's own choice did not match your priority list, so the tool switched it. They are part of the <strong>joined</strong> count, not additional to it: <code>74 joined · 16 reordered</code> means 74 joins were created, and 16 of those 74 needed correcting.</p>
 <p>A high number is not a problem. It simply means Revit's defaults differ from your convention in a lot of places — which is the whole reason for setting a priority list. A count of zero means Revit happened to agree with you everywhere.</p>
+
+<figure><img width="1235" height="840" class="shot" src="../assets/img/aj-04-clash.jpg" alt="Clash Check: 74 clashes, 95 elements, now selected in the model" loading="lazy"></figure>
 
 <h3>Result parts</h3>
 <div class="tablewrap">
@@ -168,7 +174,7 @@
 </table>
 </div>
 
-<h2>If an operation is skipped</h2>
+<h2 id="if-an-operation-is-skipped">If an operation is skipped</h2>
 <p>This is uncommon, but worth knowing about.</p>
 <p>A dimension, or anything else that references the geometry, is attached to a particular face. Most of the time a join only moves that face, and Revit quietly re-attaches the reference. Occasionally a join removes the face altogether, leaving nothing to re-attach to, and Revit refuses the change.</p>
 <p>Rather than stopping the batch, Auto Join Pro skips that operation and carries on. When the run finishes:</p>
@@ -179,10 +185,10 @@
 </ul>
 <p>Nothing is ever deleted. To resolve it, look at what is selected — usually moving or deleting the dimension is enough — and run the tool again.</p>
 
-<h2>Undo</h2>
+<h2 id="undo">Undo</h2>
 <p>However many passes a run takes internally, the whole thing is a single undo step. One Ctrl+Z restores the model to the state it was in before you pressed Start Process. In Revit's undo list it appears as <em>Auto Join Pro: Batch Join</em>.</p>
 
-<h2>Limitations</h2>
+<h2 id="limitations">Limitations</h2>
 <ul>
   <li>Stairs, toposolids, ceilings, generic models and slab edges can be included in a Clash Check, but not in a Join.</li>
   <li>Steel members are skipped in Join mode. See <em>Concrete, not steel</em> above.</li>
@@ -192,22 +198,34 @@
   <li>Large scopes take proportionally longer, and Revit is unresponsive while the operation runs. The elapsed time is shown when it finishes.</li>
 </ul>
 
-<h2>Uninstalling</h2>
+<h2 id="uninstalling">Uninstalling</h2>
 <p>Close Revit, then use Windows Settings → Apps → Installed apps, select <strong>Auto Join Pro</strong> and choose Uninstall. You can also remove it from the Autodesk App Manager. Uninstalling removes the bundle folder; your Revit models are not affected.</p>
 <p>Auto Join Pro does not write settings to your file system or to the Windows registry, so nothing is left behind.</p>
 
-<h2>Support</h2>
+<h2 id="support">Support</h2>
 <p>Email <a href="mailto:cyfang.studio@gmail.com">cyfang.studio@gmail.com</a>. We are based in Taiwan (UTC+8) and will get back to you as soon as we can.</p>
 <p>When reporting a problem, please include your Revit version and build number, the version of Auto Join Pro, what you had selected, what you expected, and the exact wording of any message. Please do not send project files containing confidential or client information — a cut-down sample that reproduces the problem is usually more useful.</p>
 
-<h2>Version history</h2>
-<p><strong>1.0.0</strong> — First public release. Supports Revit 2025, 2026 and 2027.</p>
-
-<footer>
-  Che Yu Fang — CYF BIM Studio · <a href="/privacy.html">Privacy Policy</a> · <a href="/">Home</a><br>
-  Autodesk and Revit are registered trademarks or trademarks of Autodesk, Inc., and/or its subsidiaries and/or affiliates in the USA and/or other countries.
-</footer>
-
+<h2 id="version-history">Version history</h2>
+<div class="tablewrap"><table>
+  <tr><th>Version</th><th>Notes</th></tr>
+  <tr><td>1.0.0</td><td>First public release. Supports Revit 2025, 2026 and 2027.</td></tr>
+</table></div>
+</article>
 </div>
+</main>
+<footer class="site-footer" id="contact">
+<div class="container">
+<div class="col">
+<a class="brand" href="../index.html"><img src="../assets/img/logo-mark.svg" alt=""><span>CYF BIM Studio</span></a>
+<p>Email <a href="mailto:cyfang.studio@gmail.com">cyfang.studio@gmail.com</a>. We are based in Taiwan (UTC+8) and will get back to you as soon as we can.</p>
+</div>
+<div class="col legal">
+<p>Che Yu Fang — CYF BIM Studio · <a href="../privacy.html">Privacy Policy</a> · <a href="../index.html">Home</a></p>
+<p>
+  Autodesk and Revit are registered trademarks or trademarks of Autodesk, Inc., and/or its subsidiaries and/or affiliates in the USA and/or other countries.</p>
+</div>
+</div>
+</footer>
 </body>
 </html>

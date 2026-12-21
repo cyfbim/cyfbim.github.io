@@ -4,36 +4,25 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Formwork Master — Help</title>
-<style>
-  body { font-family: "Segoe UI", Arial, sans-serif; line-height: 1.6; color: #222; max-width: 860px; margin: 0 auto; padding: 24px 20px 48px; }
-  header { border-bottom: 1px solid #ddd; padding-bottom: 12px; margin-bottom: 8px; }
-  header a.studio { color: #555; text-decoration: none; font-size: 14px; }
-  h1 { margin: 6px 0 4px; font-size: 28px; }
-  .version { color: #666; font-size: 14px; }
-  nav { background: #f5f6f8; border-radius: 6px; padding: 10px 14px; margin: 18px 0 8px; font-size: 14px; }
-  nav a { margin-right: 14px; white-space: nowrap; color: #1a5fb4; text-decoration: none; }
-  nav a:hover { text-decoration: underline; }
-  h2 { margin-top: 40px; padding-top: 8px; border-top: 1px solid #eee; font-size: 22px; }
-  h3 { margin-top: 24px; font-size: 17px; }
-  h4 { margin: 18px 0 6px; font-size: 15px; }
-  code { background: #f2f2f2; padding: 1px 5px; border-radius: 3px; font-family: Consolas, monospace; font-size: 0.92em; }
-  table { border-collapse: collapse; margin: 12px 0; width: 100%; font-size: 15px; }
-  th, td { border: 1px solid #ddd; padding: 6px 10px; text-align: left; vertical-align: top; }
-  th { background: #f5f6f8; }
-  .note { background: #fff8e6; border-left: 4px solid #e8a33d; padding: 10px 14px; margin: 14px 0; }
-  footer { margin-top: 48px; border-top: 1px solid #ddd; padding-top: 12px; font-size: 13px; color: #666; }
-  footer a { color: #1a5fb4; }
-</style>
+<link rel="icon" href="../assets/img/logo-mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css">
 </head>
 <body>
-
-<header>
-  <a class="studio" href="https://cyfbim.github.io/">CYF BIM Studio</a>
-  <h1>Formwork Master — Help</h1>
-  <div class="version">Version 1.0.0 · Autodesk® Revit® 2025, 2026 and 2027</div>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+<div class="container">
+<a class="brand" href="../index.html"><img src="../assets/img/logo-mark.svg" alt=""><span>CYF BIM Studio</span></a>
+<nav class="site-nav" aria-label="Main"><a href="../index.html#tools">Tools</a><a href="../formworkmaster/index.html" aria-current="page">Formwork Master</a><a href="../autojoinpro/index.html">Auto Join Pro</a><a href="#contact">Contact</a></nav>
+</div>
 </header>
-
-<nav>
+<main id="main">
+<section class="band doc-head">
+<div class="container"><img width="120" height="120" src="../assets/img/fm-icon.png" alt=""><div><p class="muted small" style="margin:0 0 2px"><a href="../formworkmaster/index.html">Formwork Master</a></p><h1>Formwork Master — Help</h1>
+<p class="muted small">Version 1.0.0 · Autodesk® Revit® 2025, 2026 and 2027</p></div></div>
+</section>
+<div class="container doc">
+<aside class="toc"><p class="label">On this page</p>
+<nav aria-label="On this page">
   <a href="#installation">Installation</a>
   <a href="#before-you-start">Before you start</a>
   <a href="#the-window">The window</a>
@@ -49,8 +38,8 @@
   <a href="#uninstalling">Uninstalling</a>
   <a href="#support">Support</a>
   <a href="#version-history">Version history</a>
-</nav>
-
+</nav></aside>
+<article class="doc-body">
 <div class="note">Formwork Master calculates quantities automatically from your model. Always review
 the results before you use them. See the <a href="#disclaimer">Disclaimer</a>.</div>
 
@@ -66,6 +55,7 @@ the results before you use them. See the <a href="#disclaimer">Disclaimer</a>.</
   <li>Open the <b>Add-Ins</b> tab. Formwork Master adds a panel named <b>Formwork Master</b> with one
       button, <b>Calculate Formwork</b>.</li>
 </ol>
+<figure><img width="1600" height="867" class="shot" src="../assets/img/fm-02-addins-tab.jpg" alt="The Add-Ins tab in Revit, with the Calculate Formwork button in the Formwork Master panel" loading="lazy"></figure>
 
 <p>Hover over the button to see a short description. Pressing <b>F1</b> while the tooltip is showing
 opens this page.</p>
@@ -75,7 +65,7 @@ opens this page.</p>
 
 <h3>Supported elements</h3>
 <p>Formwork Master calculates six element types:</p>
-<table>
+<div class="tablewrap"><table>
   <tr><th>Switch in the window</th><th>Revit category</th></tr>
   <tr><td>Columns</td><td>Structural Columns</td></tr>
   <tr><td>Beams</td><td>Structural Framing</td></tr>
@@ -83,7 +73,7 @@ opens this page.</p>
   <tr><td>Floors</td><td>Floors</td></tr>
   <tr><td>Foundations</td><td>Structural Foundations</td></tr>
   <tr><td>Stairs</td><td>Stairs (including their runs and landings)</td></tr>
-</table>
+</table></div>
 <p>The add-in does not check materials. Every element in these six categories is calculated, whatever
 it is made of: cast-in-place concrete, precast concrete, steel or timber. When you select, leave out
 any element that does not need formwork, such as steel beams or precast units.</p>
@@ -136,8 +126,10 @@ is harder to find.</p>
 
 <p>Click <b>Calculate Formwork</b> to open the Formwork Master window. It opens in the middle of
 your main screen, stays open while you work in Revit, and you can drag it anywhere.</p>
+<figure><img width="840" height="610" class="shot" src="../assets/img/fm-01-window.jpg" alt="The Formwork Master window: pick a category, then switch on element types" loading="lazy"></figure>
 
-<table>
+
+<div class="tablewrap"><table>
   <tr><th>Part of the window</th><th>What it does</th></tr>
   <tr><td><b>?</b> (title bar)</td><td>About, and the privacy policy.</td></tr>
   <tr><td><b>—</b> (title bar)</td><td>Collapses the window to its title bar, or expands it again.</td></tr>
@@ -151,7 +143,7 @@ your main screen, stays open while you work in Revit, and you can drag it anywhe
   <tr><td>Six element switches</td><td>Columns, Beams, Walls, Floors, Stairs, Foundations. Only the
       types you switch on can be picked in the model.</td></tr>
   <tr><td><b>Select</b></td><td>Starts the selection (below).</td></tr>
-</table>
+</table></div>
 
 <h3>Choosing a category</h3>
 <p>Pick a category your project does not use for anything else you schedule, and keep using the
@@ -174,12 +166,12 @@ this (see <a href="#running-it-again">Running it again</a>).</p>
 </ol>
 
 <p>If you click <b>Select</b> with something missing, the status line tells you what to choose:</p>
-<table>
+<div class="tablewrap"><table>
   <tr><th>Category</th><th>Element switches</th><th>Message</th></tr>
   <tr><td>not chosen</td><td>all off</td><td>Please select a category and an element type</td></tr>
   <tr><td>not chosen</td><td>at least one on</td><td>Please select a category</td></tr>
   <tr><td>chosen</td><td>all off</td><td>Please select an element type</td></tr>
-</table>
+</table></div>
 
 <!-- ============================================================ -->
 <h2 id="what-you-get">What you get</h2>
@@ -187,6 +179,8 @@ this (see <a href="#running-it-again">Running it again</a>).</p>
 <p><b>The add-in never modifies your structural elements.</b> Columns, beams, walls, floors,
 foundations, stairs, their joins and their dimensions are left untouched. It only adds the
 following to your model.</p>
+
+<figure><img width="1600" height="867" class="shot" src="../assets/img/fm-04-complete.jpg" alt="Formwork created on every face, coloured by element type" loading="lazy"></figure>
 
 <h3>Formwork elements</h3>
 <p>Each face that needs formwork becomes a thin solid (a Revit DirectShape) in the category you
@@ -203,7 +197,7 @@ already exists by name, so your changes are kept on later runs.</p>
 <h3>Parameters</h3>
 <p>The add-in adds its own parameters to the three formwork categories and fills them in on every
 formwork element:</p>
-<table>
+<div class="tablewrap"><table>
   <tr><th>Parameter</th><th>Schedule column</th><th>Contents</th></tr>
   <tr><td><code>FM_level</code></td><td>Level</td><td>The level of the structural element. Stairs show
       their base and top level, for example <code>FL1-FL2</code>. <code>Unknown</code> if no level
@@ -222,7 +216,7 @@ formwork element:</p>
       measured area.</td></tr>
   <tr><td><code>FM_source_id</code></td><td>Source ID</td><td>The element ID of the structural element
       the face belongs to. Use <i>Manage › Inquiry › Select by ID</i> to find it.</td></tr>
-</table>
+</table></div>
 <p>There is also a hidden parameter, <code>FM_formula_detail</code>, for internal use. You can
 ignore it.</p>
 
@@ -243,16 +237,18 @@ one.</p>
 <!-- ============================================================ -->
 <h2 id="reading-the-schedule">Reading the schedule</h2>
 
+<figure><img width="1600" height="867" class="shot" src="../assets/img/fm-06-schedule.jpg" alt="The Formwork Master schedule" loading="lazy"></figure>
+
 <h3>How faces are labelled (Top / Side / Bottom)</h3>
 <p>Columns, beams and floors use one rule, based on the angle between the outward direction of the
 face and straight up:</p>
-<table>
+<div class="tablewrap"><table>
   <tr><th>Angle from straight up</th><th>Label</th><th>What it means on site</th></tr>
   <tr><td>0° – 36.87°</td><td>not counted</td><td>Concrete stays on a gentle top surface without a form</td></tr>
   <tr><td>36.87° – 66.42°</td><td>Top</td><td>A steep top surface that needs a top form held down</td></tr>
   <tr><td>66.42° – 113.58°</td><td>Side</td><td>Side form</td></tr>
   <tr><td>113.58° – 180°</td><td>Bottom</td><td>A form that needs shoring underneath</td></tr>
-</table>
+</table></div>
 <ul>
   <li>The end faces of a column (where it sits on a footing or meets a beam or slab) are never
       counted, whatever their direction.</li>
@@ -284,14 +280,16 @@ deducted, the count comes first:</p>
 face's own shape; both are written the same way. Where a face cannot be described with rectangles,
 the formula is a single number instead (see <a href="#known-limits">Known limits</a>).</p>
 
+<figure><img width="1600" height="867" class="shot" src="../assets/img/fm-05-formula.jpg" alt="A selected formwork element and its parameters, including FM_formula 260 * 180 - (80 * 120)" loading="lazy"></figure>
+
 <h3>Units</h3>
 <p>There is no unit setting in the add-in. It follows your project units
 (<i>Manage › Project Units</i>), and only the <b>length</b> unit decides how formulas are written:</p>
-<table>
+<div class="tablewrap"><table>
   <tr><th>Project length unit</th><th>Formula</th></tr>
   <tr><td>Any metric unit: millimetres, centimetres, metres, …</td><td>centimetres, 2 decimal places</td></tr>
   <tr><td>Feet, feet and fractional inches, inches, fractional inches, or US survey feet</td><td>decimal inches, 3 decimal places</td></tr>
-</table>
+</table></div>
 <ul>
   <li>The rounding and decimal places you set for length do not change the formula; the add-in uses
       its own fixed precision.</li>
@@ -310,26 +308,26 @@ the formula is a single number instead (see <a href="#known-limits">Known limits
 </ul>
 <p>If your length and area units are set to different systems, the Formula and Area columns will be
 in different units:</p>
-<table>
+<div class="tablewrap"><table>
   <tr><th>Length unit</th><th>Area unit</th><th>Formula</th><th>Area</th><th>Formula Check difference</th></tr>
   <tr><td>metric</td><td>metric</td><td>cm</td><td>m²</td><td>m²</td></tr>
   <tr><td>imperial</td><td>imperial</td><td>in</td><td>ft²</td><td>ft²</td></tr>
   <tr><td>metric</td><td>imperial</td><td>cm</td><td>ft²</td><td>m²</td></tr>
   <tr><td>imperial</td><td>metric</td><td>in</td><td>m²</td><td>ft²</td></tr>
-</table>
+</table></div>
 <p>To change units after a calculation, see <a href="#running-it-again">Running it again</a>.</p>
 
 <h3>Formula Check</h3>
 <p>Formula Check confirms that each formula adds up to the measured area. It shows one of three
 things:</p>
-<table>
+<div class="tablewrap"><table>
   <tr><th>Shows</th><th>Meaning</th></tr>
   <tr><td><code>-</code></td><td>The formula matches the measured area within 0.01 m² (about 0.108 ft²).</td></tr>
   <tr><td><code>N/A</code></td><td>There is no formula to compare, so no check was made. This happens on
       curved stair faces and on curved hole walls in sloped floors (see <a href="#known-limits">Known limits</a>).</td></tr>
   <tr><td>a number</td><td>The check failed; the number is the difference, formula minus measured area.
       A positive number means the formula gives more than the measured area.</td></tr>
-</table>
+</table></div>
 <ul>
   <li>The check is always made inside the add-in in metric (the centimetre formula against the
       measured area in m²), with the same tolerance in every project. Only the way a difference is
@@ -369,6 +367,8 @@ need to.</p>
 <p>Revit rounds each subtotal on its own, so the sum of the subtotals can differ from the grand
 total by one or two digits in the last decimal place. This is normal rounding, not a calculation
 error. Use the grand total row.</p>
+<figure><img width="1600" height="867" class="shot" src="../assets/img/fm-07-totals.jpg" alt="The bottom of the schedule, with subtotals and the grand total" loading="lazy"></figure>
+
 
 
 <h2 id="what-you-decide">What you decide</h2>
@@ -465,7 +465,7 @@ project. The parameters do no harm if you leave them.</p>
 and then the result of the last action.</p>
 
 <h3>License</h3>
-<table>
+<div class="tablewrap"><table>
   <tr><th>Status</th><th>Meaning</th></tr>
   <tr><td>Ready</td><td>Your subscription or trial was confirmed online.</td></tr>
   <tr><td>Ready (offline – verified <i>date</i>)</td><td>Autodesk could not be reached, so the add-in
@@ -475,10 +475,10 @@ and then the result of the last action.</p>
       See <a href="#license">License and working offline</a>.</td></tr>
   <tr><td>No active subscription</td></tr>
   <tr><td>License check failed</td></tr>
-</table>
+</table></div>
 
 <h3>Calculation</h3>
-<table>
+<div class="tablewrap"><table>
   <tr><th>Status</th><th>Meaning</th></tr>
   <tr><td>Please select a category and an element type<br>Please select a category<br>Please select an element type</td>
       <td>Something is missing before you can select (see <a href="#the-window">The window</a>).</td></tr>
@@ -487,10 +487,10 @@ and then the result of the last action.</p>
   <tr><td>Complete - 954 formwork</td><td>Finished. The number is the formwork elements created in this run.</td></tr>
   <tr><td>Complete - 951 formwork, 3 skipped (Beam)</td><td>Finished, but some faces could not be
       calculated (see <a href="#skipped-faces">If some faces are skipped</a>).</td></tr>
-</table>
+</table></div>
 
 <p>After <i>Complete</i>, more parts may be added to the same line:</p>
-<table>
+<div class="tablewrap"><table>
   <tr><th>Part</th><th>Meaning</th></tr>
   <tr><td>Schedule created</td><td>The schedule was created in this run.</td></tr>
   <tr><td>Schedule exists</td><td>The schedule already existed and was kept as it is.</td></tr>
@@ -500,7 +500,7 @@ and then the result of the last action.</p>
       Formwork Master type, so the schedule does not list them. A message lists their IDs.</td></tr>
   <tr><td><i>n</i> in other categories</td><td>Formwork from earlier runs exists in other categories
       (see <a href="#running-it-again">Running it again</a>).</td></tr>
-</table>
+</table></div>
 
 
 <h2 id="skipped-faces">If some faces are skipped</h2>
@@ -722,7 +722,7 @@ and the end of Revit's own offline period, Revit keeps working but Formwork Mast
 <h3>If the add-in is locked</h3>
 <p>The status line turns orange and <b>Select</b> is greyed out. Click the status text to see what it
 means and what to do:</p>
-<table>
+<div class="tablewrap"><table>
   <tr><th>Status</th><th>What to do</th></tr>
   <tr><td>Sign in required</td><td>Sign in to your Autodesk account in Revit (top-right corner).</td></tr>
   <tr><td>No active subscription</td><td>No subscription or trial was found for this account. Check
@@ -732,7 +732,7 @@ means and what to do:</p>
       check to fall back on. Check your internet connection, or ask IT to allow
       <code>apps.autodesk.com</code>. The details show the reason; please include them if you
       contact us.</td></tr>
-</table>
+</table></div>
 <p>After fixing the cause, click <b>Calculate Formwork</b> again to check again.</p>
 
 
@@ -770,19 +770,27 @@ by PayPal; for billing questions, email us.</p>
 
 <h2 id="version-history">Version history</h2>
 
-<table>
+<div class="tablewrap"><table>
   <tr><th>Version</th><th>Notes</th></tr>
   <tr><td>1.0.0</td><td>First release.</td></tr>
-</table>
-
-
-<footer>
-  <p>Formwork Master is developed by Che Yu Fang, CYF BIM Studio.
+</table></div>
+</article>
+</div>
+</main>
+<footer class="site-footer" id="contact">
+<div class="container">
+<div class="col">
+<a class="brand" href="../index.html"><img src="../assets/img/logo-mark.svg" alt=""><span>CYF BIM Studio</span></a>
+<p>Email <a href="mailto:cyfang.studio@gmail.com">cyfang.studio@gmail.com</a>. We are based in Taiwan (UTC+8) and will get back to you as soon as we can.</p>
+</div>
+<div class="col legal">
+<p>Formwork Master is developed by Che Yu Fang, CYF BIM Studio.
      · <a href="https://cyfbim.github.io/privacy.html">Privacy Policy</a>
      · <a href="https://cyfbim.github.io/">Home</a></p>
   <p>Autodesk and Revit are registered trademarks or trademarks of Autodesk, Inc., in the USA and/or
      other countries.</p>
+</div>
+</div>
 </footer>
-
 </body>
 </html>
